@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="root"
+      prefWidth="900"
+      prefHeight="700"
+      stylesheets="@/css/style.css" 
+      xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.percetakan.controller.customer.CustomerDashboardController">
+
+    <HBox VBox.vgrow="ALWAYS">
+
+
+        <!-- Left Side - Brand Section -->
+
+        <VBox style="-fx-background-color: #4682A9; -fx-alignment: center;" prefWidth="500">
+            <VBox spacing="20" style="-fx-alignment: center; -fx-padding: 60;">
+                <!-- Logo Placeholder -->
+                <ImageView fitHeight="120" fitWidth="120" preserveRatio="true" styleClass="logo">
+                    <Image url="@/images/logo.png" />
+                </ImageView>
+
+                <VBox spacing="10" style="-fx-alignment: center;">
+                    <Label text="Printify" styleClass="brand-title" />
+                    <Label text="Sistem Percetakan Digital" styleClass="brand-subtitle" />
+                </VBox>
+                
+                <!-- Welcome Section -->
+                <VBox spacing="15" style="-fx-alignment: center; -fx-padding: 30 0 0 0; -fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10; -fx-padding: 20;">
+                    <Label fx:id="welcomeLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #FFFBDE;" wrapText="true" />
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!-- RIGHT CONTENT -->
+        <VBox alignment="TOP_CENTER" VBox.vgrow="ALWAYS"
+              style="-fx-background-color:#FFFBDE;">
+
+            <!-- HEADER IMAGE -->
+            <StackPane prefHeight="120">
+                <ImageView fitWidth="520" fitHeight="180" preserveRatio="false">
+                    <Image url="@/images/bgcustomer.png"/>
+                </ImageView>
+            </StackPane>
+
+            <VBox spacing="25" alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+              <!-- BUTTONS -->
+              <HBox spacing="10" style="-fx-alignment: center;">
+              <Button text="+ Order" onAction="#goToCreateOrder" 
+                     style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 22; -fx-background-radius: 5;" />
+              <Button text="Refresh" onAction="#handleRefresh" 
+                     style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 22; -fx-background-radius: 5;" />
+              <Button text="Bayar" onAction="#handleConfirmPayment" 
+                     style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 22; -fx-background-radius: 5;" />              
+              <Button text="Logout" onAction="#handleLogout" 
+                     style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 22; -fx-background-radius: 5;" />
+              </HBox>
+
+                <!-- TABLE CARD -->
+                <VBox spacing="15" prefWidth="520"
+                      style="-fx-background-color:white;
+                             -fx-background-radius:12;
+                             -fx-padding:20; 
+                             -fx-alignment: center-left;">
+
+                    <Label text="Pesanan Saya"
+                           style="-fx-font-size:18px;-fx-font-weight:bold;"/>
+
+                    <TableView fx:id="orderTable" prefHeight="260">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID Order" prefWidth="80" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />
+                            <TableColumn fx:id="colTanggal" text="Tanggal Order" prefWidth="140" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="100" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />
+                            <TableColumn fx:id="colpayment" text="Pembayaran" prefWidth="100" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />           
+                            <TableColumn fx:id="colTotal" text="Total Harga" prefWidth="120" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />
+                     </columns>
+                    </TableView>
+
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label text="Keterangan Status:" style="-fx-font-weight:bold;"/>
+                        <Label text="Menunggu" style="-fx-text-fill: #FFA500;"/>
+                        <Label text="Sedang Cetak" style="-fx-text-fill: #4682A9;"/>
+                        <Label text="Selesai" style="-fx-text-fill: #1BA0E3;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

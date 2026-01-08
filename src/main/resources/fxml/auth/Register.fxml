@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="root" prefHeight="700" prefWidth="900" spacing="0" stylesheets="@/css/style.css" 
+      xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.percetakan.controller.auth.RegisterController">
+
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+        
+        <!-- Left Side - Brand Section -->
+        <VBox style="-fx-background-color: #4682A9; -fx-alignment: center;" prefWidth="500">
+            <VBox spacing="20" style="-fx-alignment: center; -fx-padding: 60;">
+                <!-- Logo Placeholder -->
+                <ImageView fitHeight="120" fitWidth="120" preserveRatio="true" styleClass="logo">
+                    <Image url="@/images/logo.png" />
+                </ImageView>
+                
+                <VBox spacing="10" style="-fx-alignment: center;">
+                    <Label text="Printify" styleClass="brand-title" />
+                    <Label text="Sistem Percetakan Digital" styleClass="brand-subtitle" />
+                </VBox>
+                
+                <VBox spacing="15" style="-fx-alignment: center-left; -fx-padding: 20 0 0 0;">
+                    <HBox spacing="10" style="-fx-alignment: center-left;">
+                        <Label text="Cetak berkualitas tinggi" styleClass="feature-text" />
+                    </HBox>
+                    <HBox spacing="10" style="-fx-alignment: center-left;">
+                        <Label text="Proses cepat dan akurat" styleClass="feature-text" />
+                    </HBox>
+                    <HBox spacing="10" style="-fx-alignment: center-left;">
+                        <Label text="Dukungan penuh 24/7" styleClass="feature-text" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!-- Right Side - Register Form -->
+        <VBox style="-fx-background-color: #FFFBDE; -fx-alignment: center;" VBox.vgrow="ALWAYS">
+            <VBox spacing="25" style="-fx-alignment: center; -fx-padding: 50;" prefWidth="400">
+                
+                <!-- Register Header -->
+                <VBox spacing="10" style="-fx-alignment: center;">
+                    <Label text="Daftar Akun Baru" styleClass="login-title" />
+                    <Label text="Buat akun untuk mulai menggunakan Printify" styleClass="login-subtitle" />
+                </VBox>
+
+                <!-- Register Form -->
+                <VBox spacing="20" style="-fx-alignment: center;">
+                    <!-- Name Field -->
+                    <VBox spacing="8">
+                        <Label text="Nama Lengkap" styleClass="form-label" />
+                        <TextField fx:id="nameField" prefWidth="320" prefHeight="45" 
+                                  promptText="Masukkan nama lengkap" styleClass="modern-text-field" />
+                    </VBox>
+
+                    <!-- Email Field -->
+                    <VBox spacing="8">
+                        <Label text="Email" styleClass="form-label" />
+                        <TextField fx:id="emailField" prefWidth="320" prefHeight="45" 
+                                  promptText="Masukkan email" styleClass="modern-text-field" />
+                    </VBox>
+
+                    <!-- Password Field -->
+                    <VBox spacing="8">
+                        <Label text="Password" styleClass="form-label" />
+                        <VBox spacing="5">
+                            <PasswordField fx:id="passwordField" prefWidth="320" prefHeight="45" 
+                                         promptText="Masukkan password" styleClass="modern-text-field" />
+                            <TextField fx:id="passwordVisibleField" managed="false" prefWidth="320" prefHeight="45" 
+                                     promptText="Masukkan password" styleClass="modern-text-field" visible="false" />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Confirm Password Field -->
+                    <VBox spacing="8">
+                        <Label text="Konfirmasi Password" styleClass="form-label" />
+                        <VBox spacing="5">
+                            <PasswordField fx:id="confirmPasswordField" prefWidth="320" prefHeight="45" 
+                                         promptText="Masukkan ulang password" styleClass="modern-text-field" />
+                            <TextField fx:id="confirmPasswordVisibleField" managed="false" prefWidth="320" prefHeight="45" 
+                                     promptText="Masukkan ulang password" styleClass="modern-text-field" visible="false" />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Show Password Checkbox -->
+                    <HBox spacing="10" style="-fx-alignment: center-left;">
+                        <CheckBox fx:id="showPasswordCheck" onAction="#togglePasswordVisibility" 
+                                 styleClass="modern-checkbox" text="Lihat Password" />
+                    </HBox>
+
+                    <!-- Register Button -->
+                    <Button fx:id="registerButton" onAction="#handleRegister" text="Daftar" 
+                           styleClass="login-btn" prefWidth="320" prefHeight="45" />
+
+                    <!-- Login Link -->
+                    <HBox spacing="5" style="-fx-alignment: center;">
+                        <Label text="Sudah Punya Akun?" styleClass="register-text" />
+                        <Label onMouseClicked="#goToLogin" text="Login" styleClass="register-link" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+</VBox>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="root" prefHeight="700" prefWidth="900" spacing="20" stylesheets="@/css/style.css" 
+      xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.percetakan.controller.customer.CreateOrderController"
+      style="-fx-padding: 20; -fx-background-color: #FFFBDE;">
+
+    <!-- Header Section dengan lebih banyak ruang -->
+    <HBox spacing="20" style="-fx-alignment: center-left;">
+        <Label text="Buat Order Baru" style="-fx-font-size: 24px; -fx-text-fill: #4682A9; -fx-font-weight: bold;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Kembali ke Dashboard" onAction="#handleBack" 
+               style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;" />
+    </HBox>
+
+    <!-- Form Detail Order -->
+    <HBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 10 0 0 0;">
+        <!-- Form Input -->
+        <VBox spacing="15" style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 20;">
+            <Label text="Tambah Detail Order" style="-fx-font-size: 18px; -fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+            
+            <VBox spacing="10">
+                <Label text="Pilih Produk:" style="-fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+                <ComboBox fx:id="produkComboBox" prefWidth="350" 
+                         style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            </VBox>
+            
+            <HBox spacing="20" style="-fx-alignment: center-left;">
+                <VBox spacing="5">
+                    <Label text="Harga:" style="-fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+                    <Label fx:id="hargaLabel" text="Rp 0" style="-fx-text-fill: #FFFBDE; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Subtotal:" style="-fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+                    <Label fx:id="subtotalLabel" text="Rp 0" style="-fx-text-fill: #FFFBDE; -fx-font-weight: bold; -fx-font-size: 16px;" />
+                </VBox>
+            </HBox>
+            
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="100" />
+                    <ColumnConstraints prefWidth="200" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints prefHeight="35" />
+                    <RowConstraints prefHeight="35" />
+                </rowConstraints>
+                
+                <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                       style="-fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+                <TextField fx:id="jumlahField" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                          style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+                
+                <Label text="Warna:" GridPane.columnIndex="0" GridPane.rowIndex="1" 
+                       style="-fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+                <TextField fx:id="warnaField" promptText="Opsional" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                          style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            </GridPane>
+            
+            <!-- File Upload -->
+                <Label text="Upload File untuk Dicetak" style="-fx-font-size: 18px; -fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+                <HBox spacing="10" style="-fx-alignment: center-left;">
+                    <Button text="Pilih File" onAction="#handleUploadFile" 
+                           style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5;" />
+                    <Label fx:id="fileNameLabel" text="Belum ada file dipilih" 
+                           style="-fx-text-fill: #FFFBDE; -fx-font-style: italic;" />
+                </HBox>
+                
+            <HBox spacing="10" style="-fx-alignment: center;">
+                <Button text="Tambah ke Order" onAction="#handleAddDetail" 
+                       style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;" />
+            </HBox>
+        </VBox>
+
+        <!-- Tabel Detail -->
+        <VBox spacing="15" style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 20;">
+            <!-- Tabel Detail Order -->
+            <VBox spacing="10">
+                <Label text="Detail Order" style="-fx-font-size: 16px; -fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+                
+                <TableView fx:id="detailTable" prefHeight="200" 
+                          style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;">
+                    <columns>
+                        <TableColumn fx:id="colProduk" text="Produk" prefWidth="150" 
+                                   style="-fx-font-weight: bold;" />
+                        <TableColumn fx:id="colJumlah" text="Jumlah" prefWidth="80" 
+                                   style="-fx-alignment: center; -fx-font-weight: bold;" />
+                        <TableColumn fx:id="colWarna" text="Warna" prefWidth="100" 
+                                   style="-fx-font-weight: bold;" />
+                        <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="100" 
+                                   style="-fx-alignment: center-right; -fx-font-weight: bold;" />
+                    </columns>
+                </TableView>
+                
+                <HBox spacing="10" style="-fx-alignment: center;">
+                    <Button text="Hapus Item" onAction="#handleRemoveDetail" 
+                           style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 5;" />
+                </HBox>
+            </VBox>
+
+            <!-- Total dan Submit -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 15; -fx-border-color: #749BC2; -fx-border-radius: 5;">
+                <HBox style="-fx-alignment: center;">
+                    <Label text="Total Harga:" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4682A9;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="totalLabel" text="Rp 0" style="-fx-font-size: 20px; -fx-text-fill: #4682A9; -fx-font-weight: bold;" />
+                </HBox>
+                
+                <Button text="Buat Order" onAction="#handleCreateOrder" 
+                       style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 12 30; -fx-background-radius: 5;" />
+            </VBox>
+        </VBox>
+    </HBox>
+
+</VBox>

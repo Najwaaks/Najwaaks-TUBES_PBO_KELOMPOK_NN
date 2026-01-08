@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="root" prefHeight="700" prefWidth="900" spacing="15"
+      xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.percetakan.controller.admin.ProdukManagementController"
+      style="-fx-padding: 20; -fx-background-color: #FFFBDE; -fx-font-family: Proxima Nova; ">
+
+    <!-- Judul Utama -->
+    <Label text="Manajemen Produk" 
+           style="-fx-font-size: 28px; -fx-text-fill: #4682A9; -fx-font-weight: bold;" />
+    
+    <!-- Form Input Produk -->
+    <VBox spacing="15" style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 20;">
+        <Label text="Tambah/Edit Produk" 
+               style="-fx-font-size: 20px; -fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+        
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="120" />
+                <ColumnConstraints prefWidth="220" />
+                <ColumnConstraints prefWidth="120" />
+                <ColumnConstraints prefWidth="220" />
+            </columnConstraints>
+            
+            <rowConstraints>
+                <RowConstraints prefHeight="35" />
+                <RowConstraints prefHeight="35" />
+                <RowConstraints prefHeight="35" />
+                <RowConstraints prefHeight="90" />
+                <RowConstraints prefHeight="40" />
+            </rowConstraints>
+            
+            <!-- Baris 1 -->
+            <Label text="Nama Produk:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="namaField" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                       style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            
+            <Label text="Jenis Cetak:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="jenisField" GridPane.columnIndex="3" GridPane.rowIndex="0" 
+                       style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            
+            <!-- Baris 2 -->
+            <Label text="Ukuran Kertas:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="ukuranField" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                       style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            
+            <Label text="Harga per Lembar:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="hargaField" GridPane.columnIndex="3" GridPane.rowIndex="1" 
+                       style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            
+            <!-- Baris 3 -->
+            <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <CheckBox fx:id="statusCheck" text="Aktif" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            
+            <!-- Baris 4 -->
+            <Label text="Deskripsi:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextArea fx:id="deskripsiField" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" 
+                     prefRowCount="3" wrapText="true" 
+                     style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;" />
+            
+            <!-- Baris 5 - Tombol Aksi -->
+            <HBox spacing="20" GridPane.columnIndex="0" GridPane.columnSpan="12" GridPane.rowIndex="4" 
+                  style="-fx-alignment: center;">
+                <Button text="Tambah Produk" onAction="#handleAddProduk" 
+                       style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 5;" />
+                <Button text="Update Produk" onAction="#handleUpdateProduk" 
+                       style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 5;" />
+                <Button text="Nonaktifkan" onAction="#handleDeleteProduk" 
+                       style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 5;" />
+            </HBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Tabel Produk -->
+    <VBox spacing="15" style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 20;">
+        <Label text="Daftar Produk" 
+               style="-fx-font-size: 20px; -fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+        
+        <TableView fx:id="produkTable" prefHeight="300" onMouseClicked="#handleTableClick"
+                   style="-fx-background-color: white; -fx-border-color: #749BC2; -fx-border-radius: 5;">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="80" 
+                           style="-fx-alignment: center;" />
+                <TableColumn fx:id="colNama" text="Nama Produk" prefWidth="185" 
+                           style="-fx-alignment: center;" />
+                <TableColumn fx:id="colJenis" text="Jenis Cetak" prefWidth="155" 
+                           style="-fx-alignment: center;" />
+                <TableColumn fx:id="colUkuran" text="Ukuran Kertas" prefWidth="150" 
+                           style="-fx-alignment: center;" />
+                <TableColumn fx:id="colHarga" text="Harga" prefWidth="150" 
+                           style="-fx-alignment: center;" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="140" 
+                           style="-fx-alignment: center;" />
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Tombol Kembali -->
+    <HBox spacing="10" style="-fx-alignment: center;">
+        <Button text="Kembali ke Dashboard" onAction="#handleBack" 
+               style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 5;" />
+    </HBox>
+
+</VBox>

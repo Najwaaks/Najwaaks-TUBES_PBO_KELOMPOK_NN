@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane fitToWidth="true"
+            xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.percetakan.controller.admin.OrderManagementController">
+
+    <VBox fx:id="root"
+          prefWidth="900"
+          prefHeight="700"
+          spacing="12"
+          style="-fx-padding: 20; -fx-background-color: #FFFBDE; -fx-font-family: 'Proxima Nova';">
+
+        <!-- HEADER -->
+        <Label text="Manajemen Order"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #4682A9;" />
+
+        <!-- ACTION PANEL -->
+        <VBox spacing="10"
+              style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 15;">
+
+            <Label text="Update Status Order"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Status Baru:"
+                       style="-fx-text-fill: #FFFBDE; -fx-font-weight: bold;" />
+
+                <ComboBox fx:id="statusComboBox" prefWidth="150"/>
+
+                <Button text="Update"
+                        onAction="#handleUpdateStatus"
+                        style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+                <Button text="Hapus"
+                        onAction="#handleDeleteOrder"
+                        style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+                <Button text="Cetak"
+                        onAction="#handlePrintDetail"
+                        style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+                <Button text="Refresh"
+                        onAction="#handleRefresh"
+                        style="-fx-background-color: #1BA0E3; -fx-text-fill: white; -fx-font-weight: bold;" />
+            </HBox>
+        </VBox>
+
+        <!-- TABLE ORDER -->
+        <VBox spacing="8"
+              style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 15;">
+
+            <Label text="Daftar Order"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+
+            <TableView fx:id="orderTable"
+                       prefHeight="180"
+                       VBox.vgrow="NEVER">
+
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="150"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="150"/>
+                    <TableColumn fx:id="colpayment" text="Pembayaran" prefWidth="150"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- DETAIL SECTION -->
+        <VBox fx:id="detailSection"
+              spacing="10"
+              style="-fx-background-color: #91C8E4; -fx-background-radius: 10; -fx-padding: 15;">
+
+            <Label text="Detail Order"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #FFFBDE;" />
+
+            <GridPane hgap="10" vgap="8"
+                      style="-fx-background-color: #E0F7FF; -fx-padding: 10; -fx-background-radius: 6;">
+
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="120"/>
+                    <ColumnConstraints prefWidth="220"/>
+                    <ColumnConstraints prefWidth="120"/>
+                    <ColumnConstraints prefWidth="220"/>
+                </columnConstraints>
+
+                <Label text="ID Order:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="detailOrderId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Customer:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <Label fx:id="detailCustomer" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Tanggal:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="detailTanggal" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Status:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label fx:id="detailStatus" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Pembayaran:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="detailPayment" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Total:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <Label fx:id="detailTotal" GridPane.rowIndex="2" GridPane.columnIndex="3"
+                       style="-fx-font-weight: bold; -fx-text-fill: #4CAF50;" />
+                <Label text="📁 File:" GridPane.columnIndex="0" GridPane.rowIndex="3" 
+                       style="-fx-font-weight: bold; -fx-text-fill: #4682A9;" />
+                <Label fx:id="detailFile" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3"
+                       style="-fx-text-fill: #FF5722; -fx-font-weight: bold; -fx-wrap-text: true;" />
+            </GridPane>
+
+            <!-- DETAIL PRODUCT TABLE -->
+            <TableView fx:id="detailProductTable"
+                       prefHeight="120"
+                       VBox.vgrow="NEVER">
+
+                <columns>
+                    <TableColumn fx:id="colDetailProduk" text="Produk" prefWidth="160"/>
+                    <TableColumn fx:id="colDetailJenis" text="Jenis" prefWidth="100"/>
+                    <TableColumn fx:id="colDetailUkuran" text="Ukuran" prefWidth="80"/>
+                    <TableColumn fx:id="colDetailJumlah" text="Jumlah" prefWidth="60"/>
+                    <TableColumn fx:id="colDetailWarna" text="Warna" prefWidth="90"/>
+                    <TableColumn fx:id="colDetailSubtotal" text="Subtotal" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- FOOTER -->
+        <HBox alignment="CENTER">
+            <Button text="Kembali ke Dashboard"
+                    onAction="#handleBack"
+                    style="-fx-background-color: #4682A9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 24;" />
+        </HBox>
+
+    </VBox>
+</ScrollPane>
